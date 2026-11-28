@@ -5,9 +5,11 @@ import MarkdownCaseStudy from "@/components/case-studies/markdown-case-study";
 import { getAllCaseStudies, getCaseStudy } from "@/lib/case-studies";
 
 export function generateStaticParams() {
-  // "decritiq" has its own bespoke project page at /work/decritiq (static route wins).
+  // "decritiq" and "finaity" have their own bespoke project pages at
+  // /work/decritiq and /work/finaity (the static routes win), so they must be
+  // excluded here to avoid a conflicting /work/[slug] entry at build time.
   return getAllCaseStudies()
-    .filter((c) => c.slug !== "decritiq" && c.slug !== "citydal-logo")
+    .filter((c) => c.slug !== "decritiq" && c.slug !== "citydal-logo" && c.slug !== "finaity")
     .map((c) => ({ slug: c.slug }));
 }
 
