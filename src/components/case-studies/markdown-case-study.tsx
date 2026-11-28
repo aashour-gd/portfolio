@@ -240,10 +240,8 @@ export default function MarkdownCaseStudy({
           </Link>
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="font-body text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              {cs.index}
+              {cs.product}
             </span>
-            <span className="text-dim text-xs">—</span>
-            <span className="font-body text-xs text-dim">{cs.product}</span>
           </div>
           {parent && (
             <Link

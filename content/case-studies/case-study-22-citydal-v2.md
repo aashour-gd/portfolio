@@ -115,7 +115,6 @@ Interim and honest.
 ![The home screen and the Business dashboard in Arabic, then in dark mode.](/assets/citydal-v2/citydal-v2-arabic-dark.webp)
 
 ![One bakery as customers see it in the CityDal app, and as the owner sees it in the Business app.](/assets/citydal-v2/citydal-v2-one-bakery.webp)
-- CityDal is now an app a person can lean on every day to check the places, events and deals around them.
 - A new business is told to expect a review in a day or two, never more than a week. That is the promise the design makes; I have not measured it.
 
 ## What is not proven
@@ -128,7 +127,6 @@ Interim and honest.
 ## Learning
 I started by treating the Business app as the "other" app and ended up treating it as the first one to fix. The customer app can only be as good as the pages owners publish, and those are written on a phone, by someone busy, in a hurry. Designing for that person changed what I built more than any customer screen did.
 
-## Footer bio line
 Ahmed Ashour is a Senior Product Designer with 10+ years across SaaS, mobile and e-commerce. This case study is published on aashour.com.
 
 Related: the [CityDal logo](/case-studies/citydal-logo) and the [CityDal website](/case-studies/citydal-website).

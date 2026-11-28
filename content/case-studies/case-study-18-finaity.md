@@ -63,8 +63,6 @@ This is a prototype, built over about 10 days, with no users yet. What I can sho
 - **Access.** 0 of 241 controls were under 44px on a phone, and the checked pages passed an automated accessibility scan in light and dark.
 - **What is not proven.** A real phone, browsers other than Chromium, a screen reader, Arabic, the live rate feed, real bank statements, and real users. I list these on purpose.
 
-> **To add.** One period of real use with my own accounts, and what the app got wrong.
-
 ## Learning
 
 I chose the spacing of the big numbers by theory: tighter looks more refined. Then I looked at specimens, and at 48px two neighbouring digits merged into one shape. The evidence changed my decision, so I now test type on the real digits before I set it. In a money app the digits are the content, and a number that reads wrongly is a bug.

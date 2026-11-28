@@ -3,7 +3,7 @@ title: "AFIF — Protecting Innocence"
 summary: "End-to-end UX/UI design for a child safety app that lets parents monitor their children's online activity, location, and device health in real time."
 tags: ["Mobile Design", "UX Research", "Product Design", "Child Safety"]
 product: "AFIF"
-unlisted: true
+cover: /images/afif-cover.png
 ---
 
 # AFIF — Protecting Innocence
@@ -15,10 +15,6 @@ AFIF is a parental monitoring app built for Egyptian families navigating the ris
 The project was designed in Egypt in 2023, covering the full product scope from logo and brand identity through to high-fidelity UI screens for both the parent and child-facing sides of the app.
 
 ![AFIF — cover](/assets/AFIF/Cover.png)
-
-## The Brief
-
-<!-- Add the brief here: who approached you, what problem they needed solved, any constraints or requirements -->
 
 ## Understanding the Users
 
@@ -45,8 +41,6 @@ The supervisees screen is the heart of the app for parents. It surfaces the most
 
 ## Notifications and Warnings
 
-<!-- Describe the notification/warning system design decisions here -->
-
 ![Contextual scenarios and notification design](/assets/AFIF/3.png)
 
 ## Screens
@@ -68,11 +62,3 @@ The supervisees screen is the heart of the app for parents. It surfaces the most
 ![Screen — [add description]](/assets/AFIF/12.png)
 
 ![Screen — [add description]](/assets/AFIF/13.png)
-
-## Design Decisions Worth Noting
-
-<!-- Add 3–5 specific UX decisions you made and why — e.g. why you chose certain navigation patterns, how you handled the dual user-type problem, any tradeoffs -->
-
-## Outcome
-
-<!-- Add results, client feedback, or what shipped -->

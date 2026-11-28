@@ -1,6 +1,6 @@
 ---
 title: "Retail OS — Modular Retail Platform"
-summary: "A modular omnichannel platform for grocery retailers, piloted on a 78-year-old wholesaler with zero digital presence."
+summary: "A modular omnichannel platform for grocery retailers — a self-initiated concept, modelled on a 78-year-old wholesaler with zero digital presence."
 tags: ["Product Design", "UX Strategy", "Design Systems", "Retail Media"]
 product: "Retail OS"
 cover: /images/retail-os-cover-v2.png
@@ -17,7 +17,7 @@ Gomla Market has run 30+ grocery branches across Egypt since 1948, and today it 
 
 ## Role
 
-Solo, end-to-end. I ran this as a self-directed product design project — strategy, research, UX, and design system work — using Gomla as a real pilot and Spinneys Egypt as a second retailer, brought in specifically to pressure-test whether anything I designed would actually survive a change of brand. I scoped it as 12 sprints inside a hard 2–4 week window, closer to how a lean team gets forced to prioritize than an open-ended side project.
+Solo, end-to-end. I ran this as a self-directed product design project — strategy, research, UX, and design system work — using Gomla as the modelled retailer and Spinneys Egypt as a second retailer, brought in specifically to pressure-test whether anything I designed would actually survive a change of brand. I scoped it as 12 sprints inside a hard 2–4 week window, closer to how a lean team gets forced to prioritize than an open-ended side project.
 
 ## The Hard Decision
 

@@ -53,7 +53,7 @@ const CASE_STUDIES: CaseStudy[] = [
     category: "Product Strategy · UX Systems",
     hook: "A platform, not a Gomla-shaped app pretending to scale.",
     summary:
-      "A four-sided omnichannel platform — customer, retailer, store, brand — sharing one design system, piloted on a 78-year-old wholesaler and pressure-tested against a second retailer.",
+      "A four-sided omnichannel platform — customer, retailer, store, brand — sharing one design system — a self-initiated concept, modelled on a 78-year-old wholesaler and pressure-tested against a second retailer.",
     tags: ["Product Design", "UX Strategy", "Retail Media"],
     accent: "#F59E0B",
     panelBg: "#EDE4D5",

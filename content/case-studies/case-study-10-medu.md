@@ -32,7 +32,7 @@ Above the component level, a Patterns page shows four real compositions — a va
 
 ## Result
 
-Shipping v1.0.0 in September 2026. Adoption is tracked two ways: Figma Community's own insights on the published file (views, likes, duplicates) as the source of truth for how many people actually took a copy, and the download count on the Marketplace listing at aashour.com as the top-of-funnel number — how many people found it worth clicking on from the portfolio itself. *[Swap this paragraph for the real numbers after 2–4 weeks live — that's enough time for an honest first read without looking thin.]*
+Shipping v1.0.0 in September 2026. Adoption is tracked two ways: Figma Community's own insights on the published file (views, likes, duplicates) as the source of truth for how many people actually took a copy, and the download count on the Marketplace listing at aashour.com as the top-of-funnel number — how many people found it worth clicking on from the portfolio itself.
 
 ## What I Learned
 
