@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Nav from "@/components/layout/nav";
 import Footer from "@/components/layout/footer";
 import Hero from "@/components/home/hero";
@@ -6,6 +7,20 @@ import AboutPreview from "@/components/home/about-preview";
 import Skills from "@/components/home/skills";
 import MarketplacePreview from "@/components/home/marketplace-preview";
 import ContactCta from "@/components/home/contact-cta";
+
+const HOME_DESCRIPTION =
+  "Engineering-trained Senior Product Designer with 10+ years, and former Head of UX at Intouch. I design systems and complex products that teams can build.";
+
+export const metadata: Metadata = {
+  title: { absolute: "Ahmed Ashour — Senior Product Designer" },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    url: "/",
+    title: "Ahmed Ashour — Senior Product Designer",
+    description: HOME_DESCRIPTION,
+  },
+};
 
 export default function Home() {
   return (

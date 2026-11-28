@@ -15,6 +15,7 @@ const HERO_IMG = "/images/decritiq-cover-v2.png";
 export const metadata: Metadata = {
   title: "Decritiq",
   description: SUMMARY,
+  alternates: { canonical: "/work/decritiq" },
   openGraph: {
     title: "Decritiq",
     description: SUMMARY,

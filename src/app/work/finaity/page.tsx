@@ -15,6 +15,7 @@ const HERO_IMG = "/assets/finaity/finaity-cover-v2.webp";
 export const metadata: Metadata = {
   title: "Finaity",
   description: SUMMARY,
+  alternates: { canonical: "/work/finaity" },
   openGraph: { title: "Finaity", description: SUMMARY, images: [HERO_IMG] },
   twitter: { card: "summary_large_image", title: "Finaity", description: SUMMARY, images: [HERO_IMG] },
 };

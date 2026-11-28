@@ -18,6 +18,7 @@ const PROTOTYPE_UPDATED = "23 Nov 2026";
 export const metadata: Metadata = {
   title: "CityDal",
   description: SUMMARY,
+  alternates: { canonical: "/work/citydal-app" },
   openGraph: { title: "CityDal", description: SUMMARY, images: [HERO_IMG] },
   twitter: { card: "summary_large_image", title: "CityDal", description: SUMMARY, images: [HERO_IMG] },
 };

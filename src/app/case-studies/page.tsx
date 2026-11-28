@@ -12,9 +12,18 @@ const gradients = [
   "from-cyan-900/40 via-blue-900/30 to-transparent",
 ];
 
+const CS_DESCRIPTION =
+  "Deep-dive product design case studies covering research, systems thinking, and execution.";
+
 export const metadata = {
   title: "Case Studies",
-  description: "Deep-dive product design case studies covering research, systems thinking, and execution.",
+  description: CS_DESCRIPTION,
+  alternates: { canonical: "/case-studies" },
+  openGraph: {
+    url: "/case-studies",
+    title: "Case Studies — Ahmed Ashour",
+    description: CS_DESCRIPTION,
+  },
 };
 
 export default function CaseStudiesPage() {

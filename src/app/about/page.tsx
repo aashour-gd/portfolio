@@ -7,6 +7,12 @@ import { cv, formatCvRange } from "@/data/cv";
 export const metadata = {
   title: "About",
   description: cv.basics.headline,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    url: "/about",
+    title: "About — Ahmed Ashour",
+    description: cv.basics.headline,
+  },
 };
 
 export default function AboutPage() {
