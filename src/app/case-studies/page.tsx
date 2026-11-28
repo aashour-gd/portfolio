@@ -61,10 +61,8 @@ export default function CaseStudiesPage() {
               <div className="p-8 lg:p-12 flex flex-col justify-center">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="font-body text-xs font-semibold text-accent uppercase tracking-widest">
-                    {featured.index}
+                    {featured.product}
                   </span>
-                  <span className="text-dim text-xs">—</span>
-                  <span className="font-body text-xs text-dim">{featured.product}</span>
                 </div>
                 <h2 className="font-display text-3xl lg:text-4xl font-bold text-primary mb-4 group-hover:text-accent-light transition-colors duration-300">
                   {featured.title}
@@ -107,7 +105,7 @@ export default function CaseStudiesPage() {
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <span className="block font-body text-xs font-semibold text-accent/80 uppercase tracking-widest mb-2">
-                    {cs.index}
+                    {cs.product}
                   </span>
                   <h3 className="font-display font-semibold text-primary text-lg mb-2 group-hover:text-accent-light transition-colors duration-200">
                     {cs.title}

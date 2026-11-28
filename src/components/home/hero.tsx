@@ -61,10 +61,10 @@ export default function Hero() {
               variants={item}
               className="font-display font-bold leading-[1.02] tracking-tight text-primary mb-8 text-[2.6rem] sm:text-[3.6rem] lg:text-[4.4rem] xl:text-[5rem]"
             >
-              I make{" "}
-              <span className="text-gradient">products</span>
-              {" "}people<br className="hidden sm:block" />{" "}
-              <span className="text-gradient">enjoy</span>{" "}using.
+              I design{" "}
+              <span className="text-gradient">systems</span>{" "}and{" "}
+              <span className="text-gradient">complex products</span>
+              <br className="hidden sm:block" />{" "}that teams can build.
             </motion.h1>
 
             {/* Bio */}
@@ -72,8 +72,8 @@ export default function Hero() {
               variants={item}
               className="font-body text-lg text-muted leading-[1.75] max-w-[48ch] mb-10"
             >
-              Senior Product Designer with 10+ years — from early-stage startups
-              to multi-market platforms.
+              Engineering-trained Senior Product Designer with 10+ years.
+              Former Head of UX at Intouch.
             </motion.p>
 
             {/* CTAs */}
@@ -86,7 +86,7 @@ export default function Hero() {
               </Link>
               <a
                 href={profile.resumeUrl}
-                className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/[0.10] hover:border-white/[0.20] text-muted hover:text-primary text-sm font-medium font-body rounded-lg transition-colors duration-200 cursor-pointer opacity-70 hover:opacity-100"
+                className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/[0.20] hover:border-white/[0.35] text-primary text-sm font-semibold font-body rounded-lg transition-colors duration-200 cursor-pointer hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
               >
                 <Download size={15} /> Download CV
               </a>

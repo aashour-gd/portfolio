@@ -31,7 +31,7 @@ export const projects: Project[] = [
     title: "Retail OS — Modular Retail Platform",
     category: "UI/UX Design",
     year: "2026",
-    description: "A four-sided omnichannel platform — customer, retailer, store, brand — sharing one design system, piloted on a 78-year-old wholesaler and pressure-tested against a second retailer.",
+    description: "A four-sided omnichannel platform — customer, retailer, store, brand — sharing one design system — a self-initiated concept, modelled on a 78-year-old wholesaler and pressure-tested against a second retailer.",
     tags: ["Product Design", "UX Strategy", "Design Systems", "Retail Media"],
     featured: true,
     gradient: "from-amber-900/50 via-orange-900/30 to-transparent",

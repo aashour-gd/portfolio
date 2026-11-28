@@ -97,7 +97,6 @@ Interim and honest.
 ## Learning
 A landing page for an unknown product has to give a stranger one reason to try it and one reason for a business to join, and every other section competes with those two.
 
-## Footer bio line
 Ahmed Ashour is a Senior Product Designer with 10+ years across SaaS, mobile and e-commerce. This case study is published on aashour.com.
 
 Related: the [CityDal logo](/case-studies/citydal-logo) and the [CityDal v2 redesign](/case-studies/citydal-v2).
