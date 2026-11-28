@@ -4,6 +4,8 @@ summary: "Catching design inconsistencies before they reach the developer."
 tags: ["AI", "Design QA", "Design Systems", "Developer Tools"]
 product: "DesignGuard"
 cover: /images/designguard.png
+unlisted: true
+draft: true
 ---
 
 # DesignGuard — AI-Powered Design QA

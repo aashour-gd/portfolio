@@ -36,6 +36,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   return {
     title: cs.title,
     description: cs.summary,
+    robots: cs.draft ? { index: false, follow: false } : undefined,
     // This markdown study is also served at /case-studies/<slug>; point search
     // engines at the single canonical URL.
     alternates: { canonical },
