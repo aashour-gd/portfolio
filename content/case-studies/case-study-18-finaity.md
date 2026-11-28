@@ -5,7 +5,7 @@ year: 2026
 product: "Finaity"
 summary: "A multi-currency personal-finance product. One number answers \"what can I spend today?\", and every line behind it can be checked."
 tags: [Fintech, Personal Finance, Multi-currency, Design Systems]
-cover: /images/finaity-cover.png
+cover: /images/finaity-cover-v2.png
 order: 1.5
 ---
 

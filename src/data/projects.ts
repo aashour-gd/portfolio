@@ -87,6 +87,18 @@ export const projects: Project[] = [
     cover: "/assets/citydal/citydal-card-cover.png",
     href: "/work/citydal-app",
   },
+  {
+    slug: "finaity",
+    title: "Finaity: a money app where every number can be checked",
+    category: "UI/UX Design",
+    year: "2026",
+    description: "A multi-currency personal-finance product. One number answers what can I spend today, and every line behind it can be checked. Product, design system and front end, solo.",
+    tags: ["Fintech", "Product Design", "Design Systems"],
+    featured: true,
+    gradient: "from-indigo-900/50 via-blue-900/30 to-transparent",
+    cover: "/assets/finaity/finaity-card-cover-v3.png",
+    href: "/work/finaity",
+  },
 ];
 
 export function getFeaturedProjects(): Project[] {
