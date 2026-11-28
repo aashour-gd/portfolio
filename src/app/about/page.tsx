@@ -12,6 +12,13 @@ export const metadata = {
     url: "/about",
     title: "About — Ahmed Ashour",
     description: cv.basics.headline,
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About — Ahmed Ashour",
+    description: cv.basics.headline,
+    images: ["/opengraph-image"],
   },
 };
 

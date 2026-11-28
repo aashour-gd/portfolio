@@ -7,6 +7,7 @@ import {
   getCaseStudy,
   canonicalPathForSlug,
   getPublicImageSize,
+  getListedNavigation,
 } from "@/lib/case-studies";
 
 export function generateStaticParams() {
@@ -61,12 +62,8 @@ export default async function CaseStudyPage(props: { params: Promise<{ slug: str
   const cs = getCaseStudy(slug);
   if (!cs) notFound();
 
-  const every = getAllCaseStudies();
-  const all = every.filter((c) => !c.unlisted || c.slug === slug);
-  const idx = all.findIndex((c) => c.slug === slug);
-  // An explicit next: chain (e.g. a hub series) wins over file order, even through unlisted pages.
-  const prev = every.find((c) => c.next === slug) ?? all[idx - 1];
-  const next = every.find((c) => c.slug === cs.next) ?? all[(idx + 1) % all.length];
+  // Prev/next cycle only through the studies listed on the Case Studies page.
+  const { prev, next } = getListedNavigation(slug);
 
   return (
     <>

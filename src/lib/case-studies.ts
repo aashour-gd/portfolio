@@ -189,114 +189,7 @@ const RICH_PAGES: Record<string, CaseStudy> = {
           "Pushing back on the brief cost us scope and time. But it gave the product a reason to exist that the competition didn't have. Surveillance tools are a commodity. Trust-building tools are rare. The decision to design for transparency wasn't just ethical — it turned out to be the competitive angle we hadn't planned for.",
       },
     },
-    next: { slug: "intouch", title: "Intouch Design System" },
-  },
-
-  intouch: {
-    slug: "intouch",
-    index: "02",
-    title: "Intouch Live Platform",
-    subtitle: "Case study 02",
-    hook: "Replacing 4+ legacy systems with one unified retail media platform.",
-    category: "Product Design",
-    type: "Full-time",
-    year: "2025",
-    platform: "Web",
-    stats: [
-      { value: "3", label: "Markets" },
-      { value: "40%", label: "Faster handoff" },
-      { value: "4+", label: "Years" },
-      { value: "2025", label: "Shipped" },
-    ],
-    coverImages: ["/images/intouch-cover.png"],
-    brand: {
-      bg: "#0A1628",
-      surface: "#051020",
-      accent: "#3B82F6",
-      accentLight: "#EFF6FF",
-      text: "#F8FAFC",
-    },
-    sections: {
-      problem: {
-        title: "Four legacy systems, one broken workflow",
-        body: "Coming soon — this case study is currently being written.",
-      },
-      role: {
-        title: "Lead Product Designer",
-        body: "Coming soon.",
-      },
-      decision: {
-        title: "Placeholder — coming soon",
-        body: "Coming soon.",
-      },
-      built: {
-        title: "Placeholder — coming soon",
-        body: "Coming soon.",
-        screens: [],
-      },
-      result: {
-        title: "Placeholder",
-        stats: [
-          { value: "3", label: "Markets" },
-          { value: "40%", label: "Faster handoff" },
-          { value: "4+", label: "Years" },
-        ],
-      },
-      learning: {
-        title: "Placeholder",
-        quote: "Coming soon.",
-      },
-    },
-    next: { slug: "geneina", title: "Geneina" },
-  },
-
-  geneina: {
-    slug: "geneina",
-    index: "03",
-    title: "Geneina",
-    subtitle: "Case study 03",
-    hook: "Translating complex user needs into clear, accessible digital experiences.",
-    category: "Product Design",
-    type: "Freelance",
-    year: "2025",
-    platform: "Web & Mobile",
-    stats: [{ value: "2025", label: "In progress" }],
-    coverImages: [],
-    brand: {
-      bg: "#0F172A",
-      surface: "#0B1120",
-      accent: "#475569",
-      accentLight: "#F1F5F9",
-      text: "#F8FAFC",
-    },
-    sections: {
-      problem: {
-        title: "Placeholder — coming soon",
-        body: "Coming soon — this case study is currently being written.",
-      },
-      role: {
-        title: "Placeholder",
-        body: "Coming soon.",
-      },
-      decision: {
-        title: "Placeholder",
-        body: "Coming soon.",
-      },
-      built: {
-        title: "Placeholder",
-        body: "Coming soon.",
-        screens: [],
-      },
-      result: {
-        title: "Placeholder",
-        stats: [],
-      },
-      learning: {
-        title: "Placeholder",
-        quote: "Coming soon.",
-      },
-    },
-    next: { slug: "afif", title: "AFIF — Protecting Innocence" },
+    next: { slug: "designguard", title: "DesignGuard" },
   },
 };
 
@@ -316,4 +209,25 @@ export function getRichCaseStudySlugs(): string[] {
 export function canonicalPathForSlug(slug: string): string {
   if (slug === "intouch-retail-media-platform") return `/work/${slug}`;
   return `/case-studies/${slug}`;
+}
+
+/**
+ * Previous/next navigation for a case study. Cycles only through the studies
+ * listed on the Case Studies page (unlisted ones excluded), in that same order,
+ * wrapping around. A page that isn't itself listed gets no prev/next.
+ */
+export function getListedNavigation(slug: string): {
+  prev?: { slug: string; title: string };
+  next?: { slug: string; title: string };
+} {
+  const listed = getAllCaseStudies().filter((c) => !c.unlisted);
+  const n = listed.length;
+  const idx = listed.findIndex((c) => c.slug === slug);
+  if (idx === -1 || n < 2) return {};
+  const prev = listed[(idx - 1 + n) % n];
+  const next = listed[(idx + 1) % n];
+  return {
+    prev: { slug: prev.slug, title: prev.title },
+    next: { slug: next.slug, title: next.title },
+  };
 }

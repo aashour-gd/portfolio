@@ -28,9 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  // Bespoke project pages — distinct content from any case study — plus the two
-  // rich case studies that are only reachable by direct link. Each is listed at
-  // its own canonical URL. Dual-served /work/<slug> duplicates and unlisted
+  // Bespoke project pages — distinct content from any case study — each listed
+  // at its own canonical URL. Dual-served /work/<slug> duplicates and unlisted
   // studies are intentionally left out.
   const extraPaths = [
     "/work/intouch-retail-media-platform",
@@ -38,8 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work/decritiq",
     "/work/finaity",
     "/work/citydal-app",
-    "/case-studies/intouch",
-    "/case-studies/geneina",
   ];
   const extras: MetadataRoute.Sitemap = extraPaths.map((p) => ({
     url: `${BASE}${p}`,
