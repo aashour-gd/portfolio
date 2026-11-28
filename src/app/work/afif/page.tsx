@@ -15,6 +15,7 @@ const HERO_IMG = "/images/afif-cover.png";
 export const metadata: Metadata = {
   title: "AFIF — Protecting Innocence",
   description: SUMMARY,
+  alternates: { canonical: "/work/afif" },
   openGraph: {
     title: "AFIF — Protecting Innocence",
     description: SUMMARY,

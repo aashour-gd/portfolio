@@ -12,6 +12,7 @@ import {
   getAllCaseStudies,
   getCaseStudy,
   getPublicImageSize,
+  canonicalPathForSlug,
   type CaseStudy,
 } from "@/lib/case-studies";
 
@@ -31,9 +32,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const cs = getRichCaseStudy(slug);
   if (cs) {
+    const canonical = canonicalPathForSlug(slug);
+    const cover = cs.coverImages?.[0];
+    const images = cover ? [{ url: cover, alt: cs.title }] : undefined;
     return {
       title: `${cs.title} — Case Study`,
       description: cs.hook,
+      alternates: { canonical },
+      openGraph: {
+        type: "article",
+        url: canonical,
+        title: cs.title,
+        description: cs.hook,
+        images,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: cs.title,
+        description: cs.hook,
+        images,
+      },
     };
   }
   const mdCs = getCaseStudy(slug);
@@ -44,6 +62,7 @@ export async function generateMetadata({
       title: `${mdCs.title} — Case Study`,
       description: mdCs.summary,
       robots: mdCs.draft ? { index: false, follow: false } : undefined,
+      alternates: { canonical: canonicalPathForSlug(slug) },
       openGraph: {
         type: "article",
         url: `/case-studies/${mdCs.slug}`,

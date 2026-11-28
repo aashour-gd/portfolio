@@ -307,3 +307,13 @@ export function getRichCaseStudy(slug: string): CaseStudy | undefined {
 export function getRichCaseStudySlugs(): string[] {
   return Object.keys(RICH_PAGES);
 }
+
+/**
+ * The canonical path for a case-study slug. Markdown studies are served at both
+ * /work/<slug> and /case-studies/<slug>; the case-study URL is canonical for all
+ * of them except the Intouch flagship, which is promoted as a /work project page.
+ */
+export function canonicalPathForSlug(slug: string): string {
+  if (slug === "intouch-retail-media-platform") return `/work/${slug}`;
+  return `/case-studies/${slug}`;
+}

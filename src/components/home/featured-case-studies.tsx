@@ -24,11 +24,53 @@ type CaseStudy = {
   stats?: Stat[];
   statsOnLight?: boolean;
   comingSoon?: boolean;
+  /** Pill shown before the category, e.g. "Project". */
+  badge?: string;
+  /** Link text for the CTA. Defaults to "Read case study". */
+  cta?: string;
+  /** The flagship card: a resting accent border and a larger title. */
+  prominent?: boolean;
 };
 
 const CASE_STUDIES: CaseStudy[] = [
   {
     index: "01",
+    slug: "intouch-retail-media-platform",
+    title: "Intouch: Retail Media Platform",
+    category: "Retail Media Platform",
+    badge: "Project",
+    prominent: true,
+    hook: "From sole designer to Head of UX.",
+    summary:
+      "As Head of UX, I took 3 core B2B products from 0→1, lifted retention on Intouch Live by 40%, and built a 44-component design system.",
+    tags: ["Product Design", "Design Systems", "UX Leadership"],
+    accent: "#3B82F6",
+    panelBg: "#0E1A2F",
+    imageSrc: "/images/nexa-cover.png",
+    href: "/work/intouch-retail-media-platform",
+    cta: "View project",
+    stats: [
+      { value: "40%", label: "Retention lift" },
+      { value: "3", label: "B2B products 0→1" },
+      { value: "44", label: "Components" },
+    ],
+  },
+  {
+    index: "02",
+    slug: "flexible-data-tables",
+    title: "Flexible Data Tables for Enterprise Retail Media Operations",
+    category: "Enterprise UX · Design Systems",
+    hook: "One table, three teams, three different jobs.",
+    summary:
+      "Designing a table that adapts instead of multiplying.",
+    tags: ["Product Design", "Enterprise UX", "Data Tables"],
+    accent: "#0EA5E9",
+    panelBg: "#0C1F2A",
+    imageSrc: "/images/nexa-tables-cover.png",
+    href: "/case-studies/flexible-data-tables",
+  },
+  {
+    index: "03",
     slug: "design-system-two-products",
     title: "A Design System for Two Products",
     category: "Design Systems · Front-end",
@@ -47,27 +89,7 @@ const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    index: "02",
-    slug: "retail-os",
-    title: "Retail OS — Modular Retail Platform",
-    category: "Product Strategy · UX Systems",
-    hook: "A platform, not a Gomla-shaped app pretending to scale.",
-    summary:
-      "A four-sided omnichannel platform — customer, retailer, store, brand — sharing one design system — a self-initiated concept, modelled on a 78-year-old wholesaler and pressure-tested against a second retailer.",
-    tags: ["Product Design", "UX Strategy", "Retail Media"],
-    accent: "#F59E0B",
-    panelBg: "#EDE4D5",
-    imageSrc: "/images/retail-os-cover-v2.png",
-    href: "/case-studies/retail-os",
-    statsOnLight: true,
-    stats: [
-      { value: "4", label: "Surfaces" },
-      { value: "2", label: "Retailers" },
-      { value: "12", label: "Sprints" },
-    ],
-  },
-  {
-    index: "03",
+    index: "04",
     slug: "decritiq",
     title: "Decritiq: Design Critique Tool",
     category: "AI · Design Systems",
@@ -85,26 +107,6 @@ const CASE_STUDIES: CaseStudy[] = [
       { value: "45", label: "Icons matched" },
     ],
   },
-  {
-    index: "04",
-    slug: "citydal-v2",
-    title: "CityDal v2: Two Apps, One System",
-    category: "Product Design · Mobile",
-    hook: "I fixed the flows that stopped people, in both apps.",
-    summary:
-      "A redesign of my own 2023 CityDal apps as a live prototype: booking, chat, map and deals reworked for customers, and a Business app that matches it. Bilingual by design, in English and Arabic.",
-    tags: ["Product Design", "Mobile", "Arabic / RTL"],
-    accent: "#F0544F",
-    panelBg: "#F7F4F0",
-    imageSrc: "/assets/citydal-v2/citydal-v2-case-study-cover.png",
-    href: "/case-studies/citydal-v2",
-    statsOnLight: true,
-    stats: [
-      { value: "2", label: "Apps" },
-      { value: "2", label: "Languages" },
-      { value: "7", label: "v1 problems fixed" },
-    ],
-  },
 ];
 
 function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
@@ -120,7 +122,7 @@ function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
       onMouseLeave={() => setHovered(false)}
       style={{
         backgroundColor: hovered ? "#161F35" : "#111827",
-        borderColor: hovered ? `${cs.accent}66` : "#1E293B",
+        borderColor: hovered ? `${cs.accent}66` : cs.prominent ? `${cs.accent}55` : "#1E293B",
         opacity: cs.comingSoon ? 0.4 : 1,
         pointerEvents: cs.comingSoon ? "none" : "auto",
         transition: "background-color 0.3s ease, border-color 0.3s ease",
@@ -132,7 +134,7 @@ function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
         className="absolute top-0 left-0 right-0 h-[2px] z-10"
         style={{
           background: `linear-gradient(90deg, ${cs.accent}, transparent)`,
-          opacity: hovered ? 1 : 0,
+          opacity: hovered || cs.prominent ? 1 : 0,
           transition: "opacity 0.3s ease",
         }}
       />
@@ -160,10 +162,26 @@ function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
             >
               {cs.category}
             </span>
+            {cs.badge && (
+              <span
+                className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.1em]"
+                style={{
+                  backgroundColor: `${cs.accent}22`,
+                  color: cs.accent,
+                  border: `1px solid ${cs.accent}55`,
+                }}
+              >
+                {cs.badge}
+              </span>
+            )}
           </div>
 
           {/* Title */}
-          <h3 className="font-display text-2xl lg:text-[1.75rem] font-bold text-white leading-snug">
+          <h3
+            className={`font-display font-bold text-white leading-snug ${
+              cs.prominent ? "text-2xl lg:text-[2.1rem]" : "text-2xl lg:text-[1.75rem]"
+            }`}
+          >
             {cs.title}
           </h3>
 
@@ -214,7 +232,7 @@ function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
                   transition: "color 0.2s ease",
                 }}
               >
-                Read case study
+                {cs.cta ?? "Read case study"}
                 <ArrowRight
                   size={14}
                   style={{
@@ -333,7 +351,7 @@ export default function FeaturedCaseStudies() {
               Selected work
             </span>
             <h2 className="font-display text-3xl lg:text-[2.6rem] font-bold text-white leading-snug">
-              Case studies that show{" "}
+              Work that shows{" "}
               <span style={{ color: "#3B82F6" }}>how I think</span>,
               <br className="hidden sm:block" />{" "}
               not just what I made.
