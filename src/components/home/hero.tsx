@@ -39,7 +39,7 @@ export default function Hero() {
         <div className="absolute bottom-0 -left-10 w-[420px] h-[420px] rounded-full bg-cyan-700/6 blur-[75px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-20 lg:py-28">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-20 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-16 items-center">
 
           {/* Left — content */}
@@ -59,7 +59,7 @@ export default function Hero() {
             {/* Headline */}
             <motion.h1
               variants={item}
-              className="font-display font-bold leading-[1.02] tracking-tight text-primary mb-8 text-[2.6rem] sm:text-[3.6rem] lg:text-[4.4rem] xl:text-[5rem]"
+              className="font-display font-bold leading-[1.05] tracking-tight text-primary mb-8 text-[2.6rem] sm:text-[3.1rem] lg:text-[3.4rem] xl:text-[3.7rem]"
             >
               I design{" "}
               <span className="text-gradient">systems</span>{" "}and{" "}

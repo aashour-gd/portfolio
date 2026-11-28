@@ -11,6 +11,13 @@ export const metadata: Metadata = {
     url: "/marketplace",
     title: "Marketplace — Ahmed Ashour",
     description: DESCRIPTION,
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Marketplace — Ahmed Ashour",
+    description: DESCRIPTION,
+    images: ["/opengraph-image"],
   },
 };
 

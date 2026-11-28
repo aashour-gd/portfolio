@@ -13,6 +13,7 @@ import {
   getCaseStudy,
   getPublicImageSize,
   canonicalPathForSlug,
+  getListedNavigation,
   type CaseStudy,
 } from "@/lib/case-studies";
 
@@ -146,12 +147,8 @@ export default async function CaseStudyPage({
     const mdCs = getCaseStudy(slug);
     if (!mdCs) notFound();
 
-    const every = getAllCaseStudies();
-    const all = every.filter((c) => !c.unlisted || c.slug === slug);
-    const idx = all.findIndex((c) => c.slug === slug);
-    // An explicit next: chain (e.g. a hub series) wins over file order, even through unlisted pages.
-    const prev = every.find((c) => c.next === slug) ?? all[idx - 1];
-    const next = every.find((c) => c.slug === mdCs.next) ?? all[(idx + 1) % all.length];
+    // Prev/next cycle only through the studies listed on the Case Studies page.
+    const { prev, next } = getListedNavigation(slug);
 
     return (
       <>
