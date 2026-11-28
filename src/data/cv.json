@@ -84,9 +84,19 @@
       "url": "https://aashour.com/case-studies/design-system-two-products"
     },
     {
-      "name": "DesignGuard",
-      "description": "AI-powered design QA CLI that catches design inconsistencies in Figma files before they reach developers.",
-      "url": "https://github.com/aashour-gd/designguard"
+      "name": "Decritiq",
+      "description": "AI design critique tool where every finding is pinned to the design and tied to one of 62 written rules. Built solo; private build.",
+      "url": "https://aashour.com/case-studies/decritiq"
+    },
+    {
+      "name": "Finaity",
+      "description": "Multi-currency personal-finance prototype showing what you can safely spend today. Product, design system and front end, solo.",
+      "url": "https://aashour.com/case-studies/finaity"
+    },
+    {
+      "name": "CityDal v2",
+      "description": "Self-initiated redesign of my 2023 city-guide product as a live prototype in English and Arabic (RTL).",
+      "url": "https://aashour.com/case-studies/citydal-v2"
     },
     {
       "name": "AFIF",
@@ -95,7 +105,7 @@
     },
     {
       "name": "Medu Design System",
-      "description": "Free, production-ready Figma design system: tokens, 21 components, patterns and templates.",
+      "description": "Free, production-ready Figma design system: tokens, 21 components, patterns and templates. Also published: Pillow Icons (100 icons) and a Figma Motion text animation kit (42 animations).",
       "url": "https://www.figma.com/community/file/1677113048340520722/medu-design-system"
     }
   ],
@@ -135,7 +145,7 @@
     {
       "name": "AI-Assisted Design",
       "keywords": [
-        "Built DesignGuard (AI design-QA CLI)",
+        "Built Decritiq (AI design critique tool)",
         "Claude Code",
         "Claude Design",
         "Figma AI",

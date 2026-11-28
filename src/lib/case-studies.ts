@@ -189,7 +189,7 @@ const RICH_PAGES: Record<string, CaseStudy> = {
           "Pushing back on the brief cost us scope and time. But it gave the product a reason to exist that the competition didn't have. Surveillance tools are a commodity. Trust-building tools are rare. The decision to design for transparency wasn't just ethical — it turned out to be the competitive angle we hadn't planned for.",
       },
     },
-    next: { slug: "designguard", title: "DesignGuard" },
+    next: { slug: "retail-os", title: "Retail OS — Modular Retail Platform" },
   },
 };
 
