@@ -33,8 +33,7 @@ export default function ContactCta() {
             together.
           </h2>
           <p className="font-body text-lg text-muted leading-relaxed mb-10 max-w-xl mx-auto">
-            I'm open to senior product design roles, design systems work, and select
-            freelance projects. Let's talk.
+            Open to Senior &amp; Lead Product Designer roles · Remote (Europe, Gulf) · Saudi Arabia &amp; Gulf · Egypt · Available immediately. Let&apos;s talk.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
