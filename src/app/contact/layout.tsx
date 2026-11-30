@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const DESCRIPTION =
-  "Open to senior product design roles, design systems consultancy, and select freelance engagements. Response within 24 hours.";
+  "Open to Senior & Lead Product Designer roles · Remote (Europe, Gulf) · Saudi Arabia & Gulf · Egypt · Available immediately. Response within 24 hours.";
 
 export const metadata: Metadata = {
   title: "Contact",

@@ -59,8 +59,7 @@ export default function ContactPage() {
                   Let's work together.
                 </h1>
                 <p className="font-body text-lg text-muted leading-relaxed mb-10">
-                  Open to senior product design roles, design systems consultancy, and select
-                  freelance engagements. Response within 24 hours.
+                  Open to Senior &amp; Lead Product Designer roles · Remote (Europe, Gulf) · Saudi Arabia &amp; Gulf · Egypt · Available immediately. Response within 24 hours.
                 </p>
 
                 <div className="flex flex-col gap-4 mb-12">
