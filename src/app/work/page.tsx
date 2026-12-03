@@ -23,6 +23,10 @@ const TABS = [
 
 type Tab = (typeof TABS)[number];
 
+// Category filters are hidden while there's only one type of work. Flip to true
+// once projects span more than one category.
+const SHOW_CATEGORY_FILTERS = false;
+
 const TAB_CATEGORY: Record<Tab, Parameters<typeof getProjectsByCategory>[0]> = {
   "All Work":       "All",
   "UI/UX Design":   "UI/UX Design",
@@ -111,25 +115,27 @@ export default function WorkPage() {
             </p>
           </div>
 
-          {/* Tabs */}
-          <div className="flex flex-wrap gap-2 mb-10 pb-6 border-b border-white/[0.06]">
-            {TABS.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActive(tab)}
-                className={`px-4 py-2 rounded-full font-body text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                  active === tab
-                    ? "bg-accent text-white shadow-lg shadow-accent/20"
-                    : "border border-white/[0.08] text-muted hover:text-primary hover:border-white/[0.14]"
-                }`}
-              >
-                {tab}
-                {tab === "All Work" && (
-                  <span className="ml-2 text-xs opacity-60">{projects.length}</span>
-                )}
-              </button>
-            ))}
-          </div>
+          {/* Tabs — hidden for now; only one type of work so far */}
+          {SHOW_CATEGORY_FILTERS && (
+            <div className="flex flex-wrap gap-2 mb-10 pb-6 border-b border-white/[0.06]">
+              {TABS.map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActive(tab)}
+                  className={`px-4 py-2 rounded-full font-body text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                    active === tab
+                      ? "bg-accent text-white shadow-lg shadow-accent/20"
+                      : "border border-white/[0.08] text-muted hover:text-primary hover:border-white/[0.14]"
+                  }`}
+                >
+                  {tab}
+                  {tab === "All Work" && (
+                    <span className="ml-2 text-xs opacity-60">{projects.length}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Grid */}
           <AnimatePresence mode="wait">
