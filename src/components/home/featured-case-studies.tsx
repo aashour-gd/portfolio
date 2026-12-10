@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import AvatarVideo from "@/components/ui/avatar-video";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -46,7 +47,7 @@ const CASE_STUDIES: CaseStudy[] = [
     tags: ["Product Design", "Design Systems", "UX Leadership"],
     accent: "#3B82F6",
     panelBg: "#0E1A2F",
-    imageSrc: "/images/nexa-cover.png",
+    imageSrc: "/images/intouch-cover-v.webp",
     href: "/work/intouch-retail-media-platform",
     cta: "View project",
     stats: [
@@ -66,7 +67,7 @@ const CASE_STUDIES: CaseStudy[] = [
     tags: ["Product Design", "Enterprise UX", "Data Tables"],
     accent: "#0EA5E9",
     panelBg: "#0C1F2A",
-    imageSrc: "/images/nexa-tables-cover.png",
+    imageSrc: "/images/tables-cover-v.webp",
     href: "/case-studies/flexible-data-tables",
   },
   {
@@ -80,7 +81,7 @@ const CASE_STUDIES: CaseStudy[] = [
     tags: ["Design Systems", "Design Tokens", "Theming"],
     accent: "#6366F1",
     panelBg: "#12142B",
-    imageSrc: "/images/nexa-design-system-cover.png",
+    imageSrc: "/images/design-system-cover-v.webp",
     href: "/case-studies/design-system-two-products",
     stats: [
       { value: "44", label: "Components" },
@@ -99,7 +100,7 @@ const CASE_STUDIES: CaseStudy[] = [
     tags: ["AI Tooling", "Design Systems", "Product Design"],
     accent: "#8B5CF6",
     panelBg: "#141229",
-    imageSrc: "/images/decritiq-cover-v2.png",
+    imageSrc: "/images/decritiq-cover-v.webp",
     href: "/case-studies/decritiq",
     stats: [
       { value: "62", label: "Rules" },
@@ -281,8 +282,8 @@ function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
               </div>
             </div>
           ) : (
-            /* Cover image — fills the whole panel so a 16:9 cover sits edge-to-edge with no gaps */
-            <div className="flex-1 relative" style={{ minHeight: "200px" }}>
+            /* Cover image — vertical 3:4 so the portrait covers show uncropped */
+            <div className="relative w-full aspect-[3/4] max-w-[360px] mx-auto lg:max-w-none">
               <img
                 src={cs.imageSrc}
                 alt={cs.title}
@@ -329,54 +330,134 @@ function CaseStudyCard({ cs, i }: { cs: CaseStudy; i: number }) {
 }
 
 export default function FeaturedCaseStudies() {
+  const [active, setActive] = useState(0);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // The card crossing the middle of the viewport is the "active" one. It drives the
+  // glow colour behind the pinned avatar and the counter under it.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset.i));
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    cardRefs.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const accent = CASE_STUDIES[active]?.accent ?? "#3B82F6";
+  const total = String(CASE_STUDIES.length).padStart(2, "0");
+
   return (
     <section style={{ paddingTop: "80px", paddingBottom: "100px" }}>
-      <div
-        className="mx-auto"
-        style={{ maxWidth: "1100px", paddingLeft: "28px", paddingRight: "28px" }}
-      >
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
-        >
-          <div>
-            <span
-              className="block font-body text-xs font-semibold uppercase tracking-[0.2em] mb-3"
-              style={{ color: "#3B82F6" }}
+      {/* Same container as the hero (max-w-7xl, px-6) */}
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Two columns: the avatar column is as tall as the whole list, and the avatar
+            inside it is sticky, so it stays in view while the cards scroll past. */}
+        <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] lg:grid-cols-[360px_1fr] xl:grid-cols-[480px_1fr] gap-6 md:gap-8 xl:gap-10">
+          {/* Left: pinned avatar. Presenting clip, mirrored so his open hand points right, at the cards.
+              No transform/filter/opacity on the wrappers (keeps the video blend working). */}
+          <div className="hidden md:block" aria-hidden>
+            <div
+              className="sticky [--ah:303px] lg:[--ah:420px] xl:[--ah:560px]"
+              style={{ top: "max(96px, calc(50vh - var(--ah) / 2))" }}
             >
-              Selected work
-            </span>
-            <h2 className="font-display text-3xl lg:text-[2.6rem] font-bold text-white leading-snug">
-              Work that shows{" "}
-              <span style={{ color: "#3B82F6" }}>how I think</span>,
-              <br className="hidden sm:block" />{" "}
-              not just what I made.
-            </h2>
-          </div>
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-2 font-body text-sm font-medium shrink-0 group"
-            style={{ color: "#94A3B8", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#94A3B8")}
-          >
-            View all case studies
-            <ArrowRight
-              size={14}
-              className="group-hover:translate-x-0.5 transition-transform duration-200"
-            />
-          </Link>
-        </motion.div>
+              <div className="relative">
+                {/* Glow takes the colour of the active card */}
+                <div
+                  className="absolute inset-x-[12%] top-[18%] h-[55%] rounded-full blur-[80px]"
+                  style={{
+                    backgroundColor: `${accent}40`,
+                    transition: "background-color 0.6s ease",
+                  }}
+                />
+                <div className="relative aspect-[6/7] w-[260px] lg:w-[360px] xl:w-[480px]">
+                  <AvatarVideo
+                    src="/videos/Video-scene-3.mp4"
+                    poster="/videos/Video-scene-3-poster.webp"
+                    alt=""
+                    minWidth={768}
+                    flip
+                    className="h-full w-full select-none object-cover"
+                  />
+                </div>
+              </div>
 
-        {/* Cards */}
-        <div className="flex flex-col gap-4">
-          {CASE_STUDIES.map((cs, i) => (
-            <CaseStudyCard key={cs.slug} cs={cs} i={i} />
-          ))}
+              {/* Progress: 02 / 04 plus one bar per card */}
+              <div className="mt-4 flex items-center justify-center gap-3">
+                <span className="font-mono text-xs tabular-nums text-slate-400">
+                  {String(active + 1).padStart(2, "0")} / {total}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {CASE_STUDIES.map((cs, i) => (
+                    <span
+                      key={cs.slug}
+                      className="h-1 rounded-full"
+                      style={{
+                        width: i === active ? 24 : 6,
+                        backgroundColor: i === active ? cs.accent : "#1E293B",
+                        transition: "width 0.4s ease, background-color 0.4s ease",
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: heading, then the cards scrolling up */}
+          <div className="min-w-0">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease }}
+              className="mb-10"
+            >
+              <span
+                className="block font-body text-xs font-semibold uppercase tracking-[0.2em] mb-3"
+                style={{ color: "#3B82F6" }}
+              >
+                Selected work
+              </span>
+              <h2 className="font-display text-3xl lg:text-4xl xl:text-[2.9rem] font-bold text-white leading-[1.15] mb-8">
+                Work that shows{" "}
+                <span style={{ color: "#3B82F6" }}>how I think</span>,
+                <br className="hidden sm:block" />{" "}
+                not just what I made.
+              </h2>
+              <Link
+                href="/case-studies"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/[0.12] hover:border-white/[0.28] hover:bg-white/[0.04] font-body text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200"
+              >
+                View all case studies
+                <ArrowRight
+                  size={14}
+                  className="group-hover:translate-x-0.5 transition-transform duration-200"
+                />
+              </Link>
+            </motion.div>
+
+            {/* Cards */}
+            <div className="flex flex-col gap-4">
+              {CASE_STUDIES.map((cs, i) => (
+                <div
+                  key={cs.slug}
+                  data-i={i}
+                  ref={(el) => {
+                    cardRefs.current[i] = el;
+                  }}
+                >
+                  <CaseStudyCard cs={cs} i={i} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

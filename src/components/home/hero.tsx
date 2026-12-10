@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Download, Play, X } from "lucide-react";
 import Link from "next/link";
 import { profile, stats } from "@/data/content";
+import AvatarVideo from "@/components/ui/avatar-video";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -39,7 +40,8 @@ export default function Hero() {
         <div className="absolute bottom-0 -left-10 w-[420px] h-[420px] rounded-full bg-cyan-700/6 blur-[75px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-20 lg:py-20">
+      {/* No z-index here: a stacking context would block the avatar video's blend mode */}
+      <div className="relative max-w-7xl mx-auto px-6 w-full py-20 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-16 items-center">
 
           {/* Left — content */}
@@ -120,27 +122,30 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.35, ease }}
             className="hidden lg:flex items-center justify-center -mt-10 -ml-6"
           >
-            <div style={{ animation: "heroFloat 4s ease-in-out infinite" }}>
+            <div>
               <div
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
                 onClick={() => setVideoOpen(true)}
                 role="button"
                 aria-label="Play my video"
-                className="relative cursor-pointer"
-                style={{
-                  transform: hovered ? "scale(1.03)" : "scale(1)",
-                  filter: hovered
-                    ? "drop-shadow(0 0 32px rgba(37,99,235,0.45))"
-                    : "drop-shadow(0 20px 40px rgba(0,0,0,0.35))",
-                  transition: "transform 0.4s ease, filter 0.4s ease",
-                }}
+                // No transform/filter here: they would stop the video's
+                // blend mode from reaching the hero background.
+                className="relative h-[560px] w-[400px] cursor-pointer"
               >
-                <img
-                  src="/images/hero-character.png"
+                {/* Hover glow (replaces drop-shadow, which would outline the video box) */}
+                <div
+                  aria-hidden
+                  className="absolute inset-x-8 inset-y-10 rounded-full bg-accent/25 blur-[70px]"
+                  style={{ opacity: hovered ? 1 : 0, transition: "opacity 0.4s ease" }}
+                />
+
+                <AvatarVideo
+                  src="/videos/Video-scene-0.mp4"
+                  poster="/videos/Video-scene-0-poster.webp"
                   alt={profile.name}
-                  className="h-[560px] w-auto select-none"
-                  draggable={false}
+                  minWidth={1024}
+                  className="relative h-full w-full select-none object-cover"
                 />
 
                 {/* Play my video — appears on hover */}
@@ -192,17 +197,6 @@ export default function Hero() {
           </div>
         </div>
       )}
-
-          <style>{`
-            @keyframes heroFloat {
-              0%   { transform: translateY(0px); }
-              50%  { transform: translateY(-10px); }
-              100% { transform: translateY(0px); }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              [style*="heroFloat"] { animation: none !important; }
-            }
-          `}</style>
     </section>
   );
 }
