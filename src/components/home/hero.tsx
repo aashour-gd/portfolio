@@ -63,10 +63,11 @@ export default function Hero() {
               variants={item}
               className="font-display font-bold leading-[1.05] tracking-tight text-primary mb-8 text-[2.6rem] sm:text-[3.1rem] lg:text-[3.4rem] xl:text-[3.7rem]"
             >
-              I design{" "}
-              <span className="text-gradient">systems</span>{" "}and{" "}
-              <span className="text-gradient">complex products</span>
-              <br className="hidden sm:block" />{" "}that teams can build.
+              I turn{" "}
+              <span className="text-gradient">complex</span>{" "}problems
+              <br className="hidden sm:block" />{" "}into{" "}
+              <span className="text-gradient">products</span>{" "}people{" "}
+              <span className="whitespace-nowrap">love to use.</span>
             </motion.h1>
 
             {/* Bio */}
@@ -74,8 +75,9 @@ export default function Hero() {
               variants={item}
               className="font-body text-lg text-muted leading-[1.75] max-w-[48ch] mb-10"
             >
-              Engineering-trained Senior Product Designer with 10+ years.
-              Former Head of UX at Intouch.
+              Senior Product Designer with 10+ years of experience combining product
+              strategy, UX thinking, design systems, and AI-powered workflows to build
+              meaningful, scalable digital experiences.
             </motion.p>
 
             {/* CTAs */}

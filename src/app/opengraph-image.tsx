@@ -5,7 +5,7 @@ import { join } from "node:path";
 // Default social preview, 1200x630, built from the site logo, theme and display font.
 // Pages that set their own openGraph/twitter image override this one.
 export const alt =
-  "Ahmed Ashour, Senior Product Designer. Design systems and complex products.";
+  "Ahmed Ashour, Senior Product Designer. I turn complex problems into products people love to use.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -82,13 +82,13 @@ export default async function Image() {
           <div
             style={{
               marginTop: 28,
-              fontSize: 40,
+              fontSize: 36,
               fontWeight: 400,
               color: "#27b5e6",
               display: "flex",
             }}
           >
-            Design systems and complex products.
+            I turn complex problems into products people love to use.
           </div>
         </div>
       </div>

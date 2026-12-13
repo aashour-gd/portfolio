@@ -9,7 +9,7 @@ import MarketplacePreview from "@/components/home/marketplace-preview";
 import ContactCta from "@/components/home/contact-cta";
 
 const HOME_DESCRIPTION =
-  "Engineering-trained Senior Product Designer with 10+ years, and former Head of UX at Intouch. I design systems and complex products that teams can build.";
+  "I turn complex problems into products people love to use. Senior Product Designer with 10+ years of experience combining product strategy, UX thinking, design systems, and AI-powered workflows to build meaningful, scalable digital experiences.";
 
 export const metadata: Metadata = {
   title: { absolute: "Ahmed Ashour — Senior Product Designer" },
